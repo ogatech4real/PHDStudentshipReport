@@ -11,30 +11,29 @@ The work demonstrates reproducible methods for:
 ---
 
 ## Repository Structure  
-
 PHDStudentshipReport/
 │
-├── problem1/
-│ ├── light_audit_summary.py
-│ ├── single_appliance_analysis.py
-│ └── figures/ # Heatmaps, sample-day plots
+├── Problem1_AppliancePatterns/
+│   ├── light_audit_summary.py
+│   ├── single_appliance_analysis.py
+│   ├── figures/
+│   └── outputs/
 │
-├── problem2/
-│ ├── household_energy_demand.py
-│ ├── solar_resource_estimation.py
-│ ├── pv_sizing.py
-│ └── figures/ # Appliance energy stack, PR sensitivity
+├── Problem2_PV_BatterySizing/
+│   ├── household_energy_demand.py
+│   ├── solar_resource_estimation.py
+│   ├── pv_sizing.py
+│   ├── figures/
+│   └── outputs/
 │
-├── problem3/
-│ ├── fridge_cycle_detection.py
-│ ├── fridge_cycle_analysis.py
-│ ├── fridge_anomaly_detection.py
-│ └── figures/ # Cycle plots, anomalies, distributions
+├── Problem3_RefrigeratorMaintenance/
+│   ├── fridge_cycle_detection.py
+│   ├── fridge_anomaly_detection.py
+│   ├── figures/
+│   └── outputs/
 │
-├── data/ # Input appliance CSVs & NASA POWER irradiance data
-├── out/ # Processed outputs (e.g. summaries, anomaly logs)
-└── report/
-└── Description_of_the_Assignment.pdf # Full LaTeX report
+└── README.md
+
 
 ## Requirements  
 
