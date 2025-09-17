@@ -1,280 +1,89 @@
-# AI-Driven Maintenance Optimisation for Minigrid – PhD Studentship Report
+# AI-Driven Maintenance Optimization for Minigrid  
+_PhD Studentship Screening Exercise Report_
 
-# 
+This repository contains the Python scripts, data processing pipelines, and supplementary notebooks used to complete the **Task B screening exercise** for the PhD studentship titled *AI-Driven Maintenance Optimisation for Minigrids*.  
 
-# This repository contains the full codebase, figures, and outputs used in the PhD Studentship Screening Exercise Report (Task B) by Adewale Ogabi.
+The work demonstrates reproducible methods for:  
+1. **Problem 1:** Identifying appliance usage patterns from IoT telemetry.  
+2. **Problem 2:** Fusing appliance demand with solar resource data to size PV and battery systems.  
+3. **Problem 3:** Detecting refrigerator anomalies for predictive maintenance using hybrid statistical and ML approaches.  
 
-# It is structured into three main problems, each demonstrating reproducible workflows for IoT telemetry analysis, data fusion, and predictive maintenance.
+---
 
-# 
+## Repository Structure  
 
-# 📂 Repository Structure
+PHDStudentshipReport/
+│
+├── problem1/
+│ ├── light_audit_summary.py
+│ ├── single_appliance_analysis.py
+│ └── figures/ # Heatmaps, sample-day plots
+│
+├── problem2/
+│ ├── household_energy_demand.py
+│ ├── solar_resource_estimation.py
+│ ├── pv_sizing.py
+│ └── figures/ # Appliance energy stack, PR sensitivity
+│
+├── problem3/
+│ ├── fridge_cycle_detection.py
+│ ├── fridge_cycle_analysis.py
+│ ├── fridge_anomaly_detection.py
+│ └── figures/ # Cycle plots, anomalies, distributions
+│
+├── data/ # Input appliance CSVs & NASA POWER irradiance data
+├── out/ # Processed outputs (e.g. summaries, anomaly logs)
+└── report/
+└── Description_of_the_Assignment.pdf # Full LaTeX report
 
-# PHDStudentshipReport/
+## Requirements  
 
-# │
+The scripts are implemented in **Python 3.10+** and rely on the following packages:  
 
-# ├── Problem1\_AppliancePatterns/
+- `pandas`  
+- `numpy`  
+- `matplotlib`  
+- `seaborn`  
+- `tensorflow` / `keras` (for autoencoder in Problem 3)  
 
-# │   ├── light\_audit\_summary.py
+Install dependencies with:  
 
-# │   ├── single\_appliance\_analysis.py
+pip install -r requirements.txt
 
-# │   ├── figures/
+Problem 1: Appliance Usage Patterns
 
-# │   └── outputs/
+python problem1/light_audit_summary.py
+python problem1/single_appliance_analysis.py
 
-# │
+Generates audit tables, heatmaps, and daily load profiles.
 
-# ├── Problem2\_PV\_BatterySizing/
+Problem 2: PV–Battery Sizing
 
-# │   ├── household\_energy\_demand.py
+python problem2/household_energy_demand.py
+python problem2/solar_resource_estimation.py
+python problem2/pv_sizing.py
 
-# │   ├── solar\_resource\_estimation.py
 
-# │   ├── pv\_sizing.py
+Computes daily energy demand, processes NASA POWER irradiance, and sizes PV/battery systems with sensitivity analysis.
 
-# │   ├── figures/
+Problem 3: Predictive Maintenance for Refrigerator
+python problem3/fridge_cycle_detection.py
+python problem3/fridge_cycle_analysis.py
+python problem3/fridge_anomaly_detection.py
 
-# │   └── outputs/
 
-# │
+Extracts compressor cycles, computes health indicators, and flags anomalies.
 
-# ├── Problem3\_RefrigeratorMaintenance/
+Outputs
 
-# │   ├── fridge\_cycle\_detection.py
+CSV summaries: load_summary.csv, Fridge_Health_Summary.csv, Problem3_Fridge_Anomalies.csv
 
-# │   ├── fridge\_anomaly\_detection.py
+Figures: Daily heatmaps, stacked demand plots, PV sensitivity plots, compressor cycle distributions.
 
-# │   ├── figures/
+Notes
 
-# │   └── outputs/
+Scripts are modular and reproducible.
 
-# │
+Data is anonymised and trimmed for assignment purposes.
 
-# └── README.md
-
-# 
-
-# 📘 Problem 1: Identifying Household Appliance Usage Patterns
-
-# 
-
-# Objective: Analyse high-frequency appliance telemetry to extract behavioural signatures.
-
-# 
-
-# Scripts
-
-# 
-
-# light\_audit\_summary.py – Generates a dataset-wide audit (rows, coverage, min/mean/max power).
-
-# 
-
-# single\_appliance\_analysis.py – Produces appliance heatmaps and sample-day time series.
-
-# 
-
-# Key Outputs
-
-# 
-
-# Figures: Appliance heatmaps (washing\_machine\_343\_heatmap.png, fridge\_284\_heatmap.png) and sample-day plots.
-
-# 
-
-# Outputs: Light\_Audit\_Summary.csv
-
-# 
-
-# 📘 Problem 2: Data Fusion and PV–Battery Sizing
-
-# 
-
-# Objective: Fuse appliance-level load data with NASA POWER irradiance products to size a household PV–battery system.
-
-# 
-
-# Scripts
-
-# 
-
-# household\_energy\_demand.py – Computes daily appliance and household loads (kWh).
-
-# 
-
-# solar\_resource\_estimation.py – Processes NASA POWER irradiance CSV to compute GHI and daily totals.
-
-# 
-
-# pv\_sizing.py – Estimates PV area/capacity for PR = 0.70–0.85 and runs sensitivity analysis.
-
-# 
-
-# Key Outputs
-
-# 
-
-# Figures:
-
-# 
-
-# ApplianceEnergy.png – Stacked appliance energy contributions.
-
-# 
-
-# PV\_PR\_Sensitivity.png – PV capacity sensitivity to PR.
-
-# 
-
-# Outputs:
-
-# 
-
-# load\_summary.csv – Household demand summary.
-
-# 
-
-# daily\_ghi.csv – Processed NASA GHI.
-
-# 
-
-# pv\_sizing\_results.csv – PV sizing metrics.
-
-# 
-
-# 📘 Problem 3: Predictive Maintenance for Refrigerator
-
-# 
-
-# Objective: Detect abnormal refrigerator behaviour using rule-based thresholds and anomaly detection.
-
-# 
-
-# Scripts
-
-# 
-
-# fridge\_cycle\_detection.py – Performs preprocessing, hysteresis ON/OFF detection, and cycle segmentation.
-
-# 
-
-# fridge\_anomaly\_detection.py – Computes health indicators, applies anomaly rules, outputs summaries.
-
-# 
-
-# Key Outputs
-
-# 
-
-# Figures:
-
-# 
-
-# fridge\_timeseries\_cycles.png – Compressor cycles shaded on time-series.
-
-# 
-
-# cycle\_duration\_hist.png – Histogram of cycle durations.
-
-# 
-
-# on\_power\_box.png – ON power distribution.
-
-# 
-
-# fridge\_anomalies.png – Anomalies flagged.
-
-# 
-
-# Outputs:
-
-# 
-
-# Fridge\_Health\_Summary.csv – Daily health indicators.
-
-# 
-
-# Problem3\_Fridge\_Anomalies.csv – Flagged anomalies.
-
-# 
-
-# ⚙️ Requirements
-
-# 
-
-# Python 3.9+
-
-# 
-
-# Dependencies: pandas, numpy, matplotlib, seaborn, tensorflow (for ML-based anomaly detection).
-
-# 
-
-# Install via:
-
-# 
-
-# pip install -r requirements.txt
-
-# 
-
-# 📖 Usage
-
-# 
-
-# Each script can be run independently. Example:
-
-# 
-
-# \# Run light audit
-
-# python Problem1\_AppliancePatterns/light\_audit\_summary.py --src data/raw --out data/out
-
-# 
-
-# \# Run fridge anomaly detection
-
-# python Problem3\_RefrigeratorMaintenance/fridge\_anomaly\_detection.py --src data/fridge.csv --out outputs/
-
-# 
-
-# 
-
-# Outputs will be written to the respective outputs/ directories.
-
-# 
-
-# 📑 Citation
-
-# 
-
-# If you use this codebase in your research, please cite the GitHub repo:
-
-# 
-
-# @misc{ogabi2025phdreport,
-
-# &nbsp; author       = {Adewale Ogabi},
-
-# &nbsp; title        = {AI-Driven Maintenance Optimisation for Minigrid – PhD Studentship Report},
-
-# &nbsp; year         = {2025},
-
-# &nbsp; url          = {https://github.com/ogatech4real/PHDStudentshipReport}
-
-# }
-
-# 
-
-# 👨‍💻 Author
-
-# 
-
-# Adewale Ogabi
-
-# PhD Candidate – Birmingham City University
-
-# Research Area: AI-Driven Maintenance Optimisation for Minigrids
-
+Figures in the report are auto-generated by these scripts.
