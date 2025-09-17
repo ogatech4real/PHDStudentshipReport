@@ -1,0 +1,2 @@
+Window length (h),Cycles detected,Duty cycle (%),Median cycle duration (min),Max cycle duration (min),Median ON power (W),"Peak power (p95, W)",Daily energy (kWh),"Thresholds (on/off, W)"
+23.98,20,53.1,40.0,51.0,41.9,104.3,0.675,(15 / 8)
